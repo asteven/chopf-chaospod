@@ -1,6 +1,20 @@
-.venv/
+# Python-generated files
 __pycache__/
-*.pyc
+*.py[oc]
+build/
+dist/
+wheels/
+*.egg-info
+
+# Other
+*.swp
+*.swo
+*.orig
+*.rej
+*~
+.#*
+
+.venv/
 .pytest_cache/
 .mypy_cache/
 .ruff_cache/
