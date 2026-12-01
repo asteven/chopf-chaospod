@@ -1,0 +1,57 @@
+[project]
+name = "chopf-chaospod"
+dynamic = ["version"]
+description = "An example chopf operator modeled after the ChaosPod example in the golang controller-runtime."
+readme = "README.md"
+authors = [
+    { name = "Steven Armstrong", email = "steven@armstrong.cc" }
+]
+requires-python = ">=3.12"
+dependencies = [
+   "chopf",
+]
+
+[project.urls]
+Repository = "https://github.com/asteven/chopf-chaospod"
+
+[tool.uv.sources]
+chopf = { git = "https://github.com/asteven/chopf.git", tag = "v0.2.0" }
+
+[dependency-groups]
+linting = [
+    "mypy>=2.4.1",
+    "ruff",
+]
+
+testing = [
+    "asyncmock",
+    "pytest",
+    "pytest-asyncio",
+    "respx",
+]
+
+dev = [
+    { include-group = "linting"},
+    { include-group = "testing"},
+]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]
+asyncio_mode = "auto"
+
+[tool.ruff.lint.per-file-ignores]
+# main.py is the composition root: its imports register everything
+# with chopf and are used for their side effects only.
+"src/main.py" = ["F401"]
+
+[tool.ruff.format]
+quote-style = "single"
+
+[tool.mypy]
+mypy_path = "src"
+check_untyped_defs = true
+no_implicit_optional = true
+warn_redundant_casts = true
+warn_unused_ignores = true
+

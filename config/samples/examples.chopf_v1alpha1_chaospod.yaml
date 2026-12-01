@@ -1,0 +1,24 @@
+# A sample ChaosPod to play with after `kubectl apply -k config`:
+#
+#   kubectl apply -f config/samples/examples.chopf_v1alpha1_chaospod.yaml
+#   kubectl get chaospod --watch
+#   kubectl get pod chaos-pod --watch
+#
+apiVersion: examples.chopf/v1alpha1
+kind: ChaosPod
+metadata:
+  name: chaos-pod
+  namespace: default
+spec:
+  # How long the child pod lives before the controller deletes it and
+  # starts a new one.
+  lifetime: 30
+  template:
+    metadata:
+      name: not-used
+    spec:
+      containers:
+        - image: gcr.io/google-samples/hello-app:1.0
+          name: hello-app
+          ports:
+            - containerPort: 8080
