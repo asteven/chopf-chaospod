@@ -29,7 +29,7 @@ async def ignore_updates(event):
     # All event classes live in the Event class namespace, so any event
     # instance can be used to address them.
     match type(event):
-        case event.UpdateEvent:
+        case chopf.UpdateEvent:
             # We don't care about update events.
             return False
     return True
