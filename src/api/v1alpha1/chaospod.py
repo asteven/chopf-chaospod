@@ -7,9 +7,7 @@ from lightkube.models.core_v1 import PodTemplateSpec
 from lightkube.models.meta_v1 import ObjectMeta
 
 from . import __group__, __version__
-from ..v1 import ChaosPod as ChaosPodV1
-from ..v1 import ChaosPodSpec as ChaosPodSpecV1
-from ..v1 import ChaosPodStatus as ChaosPodStatusV1
+from .. import v1
 
 
 @crd.model
@@ -52,13 +50,13 @@ class ChaosPod:
 
     def convert_to(self):
         """Return the storage version (v1) of this object."""
-        return ChaosPodV1(
+        return v1.ChaosPod(
             metadata=self.metadata,
-            spec=ChaosPodSpecV1(
+            spec=v1.ChaosPodSpec(
                 template=self.spec.template,
                 lifetimeSeconds=self.spec.lifetime,
             ),
-            status=ChaosPodStatusV1(
+            status=v1.ChaosPodStatus(
                 lastRun=self.status.lastRun,
                 nextStop=self.status.nextStop,
             ),
