@@ -1,7 +1,6 @@
 # chopf-chaospod
 
-An example operator written with
-[chopf](https://github.com/asteven/chopf), the kubernetes controller
+An example operator written with [chopf](https://github.com/asteven/chopf), the kubernetes controller
 runtime for python. It is modeled after the
 [ChaosPod example in the golang controller-runtime](https://github.com/kubernetes-sigs/controller-runtime/tree/main/examples/crd)
 and serves as a full-blown reference for what an end-user chopf
@@ -36,35 +35,20 @@ uv run pytest
 uv run ruff check .
 ```
 
-## Deploy
+## Manifest generation
 
-Generate the manifests (CRD, RBAC, service account, deployment) and
-apply them:
+Generate the manifests (CRD, RBAC, service account, deployment):
 
 ```
-uv run chopf manifests src/main.py
-kubectl apply -k config
+uv run chopf manifests src/main.py --output-dir ./config
 ```
 
 Everything in `config/` is regenerated from the code on every run —
 don't edit it, except `config/kustomization.yaml`, which is yours:
 that's where the namespace and the image override go (see below).
-Regenerate and commit; CI can verify the tree is up to date with
+Regenerate on change and commit; CI can verify the tree is up to date with
 `git diff --exit-code`.
 
-Create a ChaosPod and watch the chaos:
-
-```
-kubectl apply -f config/samples/examples.chopf_v1alpha1_chaospod.yaml
-kubectl get chaospod --watch
-kubectl get pod chaos-pod --watch
-```
-
-```
-% kubectl get chaospod
-NAME        LAST RUN               NEXT STOP
-chaos-pod   2025-06-28T20:46:15Z   2025-06-28T20:46:20Z
-```
 
 ## Run locally
 
@@ -72,8 +56,37 @@ No deployment needed for development — the operator can run against
 your current kubeconfig context:
 
 ```
-uv run chopf run src/main.py
+# Usually only need the CRD when running locally.
+kubectl apply -f ./config/crd.yaml
+
+# Then run the operator.
+uv run chopf -v run src/main.py
 ```
+
+Create a ChaosPod and watch the chaos:
+
+```
+kubectl apply -f config/samples/examples.chopf_v1alpha1_chaospod.yaml
+```
+
+Check the ChaosPod resource:
+
+```
+% kubectl get chaospod
+NAME        LAST RUN               NEXT STOP
+chaos-pod   2025-06-28T20:46:15Z   2025-06-28T20:46:20Z
+```
+
+Watch the chaos-pod Pod being started and stopped:
+
+```
+% kubectl get pod chaos-pod --watch
+NAME        READY   STATUS    RESTARTS   AGE
+chaos-pod   1/1     Running   0          7s
+chaos-pod   1/1     Terminating   0          21s
+...
+```
+
 
 ## Container image
 
@@ -90,6 +103,18 @@ deploy time in `config/kustomization.yaml`:
 images:
   - name: ghcr.io/asteven/chopf-chaospod
     newTag: latest
+```
+
+## Deploy
+
+The generated manifests (CRD, RBAC, service account, deployment) can
+be used to deploy the operator to a cluster:
+
+```
+uv run chopf manifests src/main.py --output-dir ./config
+
+# Note: you do read generated code before using it, don't you? ;-)
+kubectl apply -k ./config/
 ```
 
 ## Concepts shown
