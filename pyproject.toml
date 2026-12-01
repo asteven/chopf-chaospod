@@ -15,9 +15,7 @@ dependencies = [
 Repository = "https://github.com/asteven/chopf-chaospod"
 
 [tool.uv.sources]
-# Local checkout for development; point back at a git tag once the
-# conversion support is released.
-chopf = { path = "../.." }
+chopf = { git = "https://github.com/asteven/chopf.git", tag = "v0.2.1" }
 
 [dependency-groups]
 linting = [
