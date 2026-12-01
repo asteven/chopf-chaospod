@@ -23,5 +23,16 @@ spec:
         - chopf-chaospod
         - src/main.py
         image: ghcr.io/asteven/chopf-chaospod
+        ports:
+        - containerPort: 9443
+          name: webhook-server
+        volumeMounts:
+        - mountPath: /tmp/k8s-webhook-server/serving-certs
+          name: webhook-certs
+          readOnly: true
       serviceAccountName: chopf-chaospod
+      volumes:
+      - name: webhook-certs
+        secret:
+          secretName: chopf-chaospod-webhook-cert
   replicas: 1

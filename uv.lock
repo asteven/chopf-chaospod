@@ -124,8 +124,7 @@ wheels = [
 
 [[package]]
 name = "chopf"
-version = "0.2.0"
-source = { git = "https://github.com/asteven/chopf.git?tag=v0.2.0#f0546c2752575bf9b2b205647f90335a2783ebfb" }
+source = { directory = "../../" }
 dependencies = [
     { name = "anyio" },
     { name = "httpx2" },
@@ -135,6 +134,25 @@ dependencies = [
     { name = "typer-slim" },
     { name = "uvicorn" },
     { name = "uvloop" },
+]
+
+[package.metadata]
+requires-dist = [
+    { name = "anyio", specifier = ">=4.16.0" },
+    { name = "httpx2", specifier = ">=0.28.1" },
+    { name = "lightkube", specifier = "==1.0.2" },
+    { name = "lightkube-models", specifier = ">=1.32.0.8" },
+    { name = "structlog", specifier = ">=25.4.0" },
+    { name = "typer-slim", specifier = ">=0.15.1" },
+    { name = "uvicorn", specifier = ">=0.34.0" },
+    { name = "uvloop", specifier = ">=0.21.0" },
+]
+
+[package.metadata.requires-dev]
+dev = [
+    { name = "ipython", specifier = ">=9.6.0" },
+    { name = "pytest", specifier = ">=9.0.0" },
+    { name = "ruff", specifier = ">=0.12.1" },
 ]
 
 [[package]]
@@ -165,7 +183,7 @@ testing = [
 ]
 
 [package.metadata]
-requires-dist = [{ name = "chopf", git = "https://github.com/asteven/chopf.git?tag=v0.2.0" }]
+requires-dist = [{ name = "chopf", directory = "../../" }]
 
 [package.metadata.requires-dev]
 dev = [
