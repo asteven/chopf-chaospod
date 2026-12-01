@@ -3750,8 +3750,8 @@ spec:
             title: ChaosPodStatus
             description: |-
               ChaosPodStatus defines the observed state of ChaosPod.
-                  It should always be reconstructable from the state of the cluster
-                  and/or outside world.
+              It should always be reconstructable from the state of the cluster
+              and/or outside world.
             type: object
             properties:
               lastRun:
